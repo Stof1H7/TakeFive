@@ -28,77 +28,17 @@
 
     <main class="stage" aria-label="Timer room">
       <div class="room-layout">
-        <!-- LEFT 1/3: shelf / time selection area -->
-        <section class="panel panel--shelf" aria-label="Time selection">
-          <div class="panel-slot panel-slot--shelf-top" aria-hidden="true"></div>
-
-          <div class="shelf">
-            <div class="shelf-stack" aria-label="Presets">
-              <button class="record" type="button" aria-label="5 minutes" data-minutes="5">
-                <span class="record-disc" aria-hidden="true">
-                  <span class="record-groove record-groove--b"></span>
-                  <span class="record-groove record-groove--c"></span>
-                  <span class="record-label"></span>
-                  <span class="record-hole"></span>
-                </span>
-              </button>
-
-              <button class="record" type="button" aria-label="15 minutes" data-minutes="15">
-                <span class="record-disc" aria-hidden="true">
-                  <span class="record-groove record-groove--b"></span>
-                  <span class="record-groove record-groove--c"></span>
-                  <span class="record-label"></span>
-                  <span class="record-hole"></span>
-                </span>
-              </button>
-
-              <button class="record is-selected" type="button" aria-label="25 minutes" data-minutes="25">
-                <span class="record-disc" aria-hidden="true">
-                  <span class="record-groove record-groove--b"></span>
-                  <span class="record-groove record-groove--c"></span>
-                  <span class="record-label"></span>
-                  <span class="record-hole"></span>
-                </span>
-              </button>
-
-              <button class="record" type="button" aria-label="45 minutes" data-minutes="45">
-                <span class="record-disc" aria-hidden="true">
-                  <span class="record-groove record-groove--b"></span>
-                  <span class="record-groove record-groove--c"></span>
-                  <span class="record-label"></span>
-                  <span class="record-hole"></span>
-                </span>
-              </button>
-
-              <button class="record" type="button" aria-label="60 minutes" data-minutes="60">
-                <span class="record-disc" aria-hidden="true">
-                  <span class="record-groove record-groove--b"></span>
-                  <span class="record-groove record-groove--c"></span>
-                  <span class="record-label"></span>
-                  <span class="record-hole"></span>
-                </span>
-              </button>
-            </div>
-
-            <div class="shelf-board" aria-hidden="true">
-              <span class="shelf-board__top"></span>
-              <span class="shelf-board__front"></span>
-            </div>
-          </div>
-
-          <div class="panel-slot panel-slot--shelf-bottom" aria-hidden="true"></div>
+        <!-- LEFT: records area -->
+        <section class="panel panel--records" aria-label="Records area">
+          <div class="panel-slot panel-slot--records" aria-hidden="true"></div>
         </section>
 
-        <!-- RIGHT 2/3: main timer/visual area -->
-        <section class="panel panel--stage" aria-label="Timer stage">
-          <div class="stage-slot stage-slot--top" aria-hidden="true"></div>
-          <div class="stage-slot stage-slot--main" aria-hidden="true"></div>
-          <div class="stage-slot stage-slot--bottom" aria-hidden="true"></div>
+        <!-- RIGHT: timer area -->
+        <section class="panel panel--timer" aria-label="Timer area">
+          <div class="panel-slot panel-slot--timer" aria-hidden="true"></div>
         </section>
       </div>
     </main>
   </div>
-
-  <script src="app.js"></script>
 </body>
 </html>
