@@ -46,10 +46,12 @@ button {
 }
 ul { list-style: none; margin: 0; padding: 0; }
 
-/* Full-page grainient background */
-.site-bg {
+/* Full-page grainient background (override .grainient-container's height: 100%) */
+body .site-bg {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100dvh;
   z-index: 0;
   pointer-events: none;
   background: var(--paper);
