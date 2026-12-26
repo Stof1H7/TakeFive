@@ -66,11 +66,13 @@
       <div class="room-layout">
         <!-- LEFT: records area -->
         <section class="panel panel--records" aria-label="Records area">
+          <div class="panel-glow" aria-hidden="true"></div>
           <div class="panel-slot panel-slot--records" aria-hidden="true"></div>
         </section>
 
         <!-- RIGHT: timer area -->
         <section class="panel panel--timer" aria-label="Timer area">
+          <div class="panel-glow" aria-hidden="true"></div>
           <div class="panel-slot panel-slot--timer" aria-hidden="true"></div>
         </section>
       </div>
@@ -124,10 +126,9 @@
     }
 
     function revealSite() {
-      // reveal content behind the loader
-      document.body.classList.add('site-revealed');
-      // keep header logo hidden until the loader logo lands on it
+      // Reveal content behind the loader. Keep the real header logo hidden until landing.
       siteLogo.style.opacity = '0';
+      document.body.classList.add('site-revealed');
     }
 
     function moveLogoToHeader() {
@@ -137,6 +138,7 @@
         const targetRect = siteLogo.getBoundingClientRect();
         const sourceRect = source.getBoundingClientRect();
         const contentRect = content ? content.getBoundingClientRect() : sourceRect;
+
         if (!contentRect.width || !contentRect.height || !targetRect.width || !targetRect.height) {
           siteLogo.style.opacity = '1';
           loader.classList.add('loader-hidden');
@@ -155,23 +157,28 @@
         const dx = tCx - sCx - (cCx - sCx) * scale;
         const dy = tCy - sCy - (cCy - sCy) * scale;
 
-        // Fade page background out so the logo appears to settle onto the real page
+        // Fade only the loader backdrop away while the logo travels.
         loader.classList.add('loader-bg-fade');
 
         const anim = source.animate([
-          { transform: 'translate(0px, 0px) scale(1)' },
-          { transform: `translate(${dx}px, ${dy}px) scale(${scale})` }
+          { transform: 'translate3d(0px, 0px, 0) scale(1)' },
+          { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` }
         ], {
-          duration: 900,
-          easing: 'cubic-bezier(0.22, 0.8, 0.2, 1)',
+          duration: 1050,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
           fill: 'forwards'
         });
 
         const finish = () => {
+          // Swap in the real logo, then remove the moving SVG on the next frame to avoid blink.
           siteLogo.style.opacity = '1';
-          loader.classList.add('loader-hidden');
-          resolve();
+          requestAnimationFrame(() => {
+            loader.style.transition = 'none';
+            loader.classList.add('loader-hidden');
+            resolve();
+          });
         };
+
         anim.onfinish = finish;
         anim.oncancel = finish;
       });
@@ -197,10 +204,9 @@
         requestAnimationFrame(tick);
       });
 
-      // logo has finished its animation at full form; reveal page and move logo into place
+      // Logo finished its intro animation; reveal the page, then move the logo into place.
       revealSite();
-      // small pause so the final logo reads before moving
-      await new Promise((r) => setTimeout(r, 180));
+      await new Promise((r) => setTimeout(r, 120));
       await moveLogoToHeader();
     }
 
