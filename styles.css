@@ -173,7 +173,7 @@ body .site-bg {
 }
 
 /* Framed areas (skeleton for future content)
-   Thick vinyl-black frame + vintage frosted glass over the moving gradient */
+   Thick vinyl-black frame + strong frosted glass over the moving gradient */
 .panel {
   min-width: 0;
   min-height: 0;
@@ -181,58 +181,13 @@ body .site-bg {
   overflow: hidden;
   display: flex;
   padding: 30px;
-  background: rgba(242, 235, 221, 0.14);
+  background: rgba(242, 235, 221, 0.12);
   border: 16px solid var(--ink);
-  -webkit-backdrop-filter: blur(18px) saturate(1.12) contrast(1.02) sepia(0.06);
-  backdrop-filter: blur(18px) saturate(1.12) contrast(1.02) sepia(0.06);
+  -webkit-backdrop-filter: blur(32px) saturate(1.15);
+  backdrop-filter: blur(32px) saturate(1.15);
   box-shadow:
-    inset 0 0 54px rgba(33, 27, 38, 0.16),
-    inset 0 1px 0 rgba(242, 235, 221, 0.38),
+    inset 0 1px 0 rgba(242, 235, 221, 0.3),
     0 14px 32px rgba(33, 27, 38, 0.14);
-}
-
-/* Wavy uneven thickness of old hand-blown glass */
-.panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(108deg,
-      rgba(242, 235, 221, 0.2) 0%,
-      transparent 16%,
-      rgba(255, 255, 255, 0.13) 28%,
-      transparent 40%,
-      rgba(33, 27, 38, 0.06) 56%,
-      rgba(242, 235, 221, 0.16) 70%,
-      transparent 86%),
-    repeating-linear-gradient(94deg,
-      transparent 0 24px,
-      rgba(242, 235, 221, 0.055) 24px 29px,
-      transparent 29px 56px),
-    radial-gradient(ellipse 72% 110% at 16% 22%, rgba(255, 255, 255, 0.14), transparent 62%),
-    radial-gradient(ellipse 60% 100% at 86% 82%, rgba(33, 27, 38, 0.09), transparent 66%);
-  mix-blend-mode: soft-light;
-}
-
-/* Seeded glass specks and faint aged patina */
-.panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(33, 27, 38, 0.2) 0.6px, transparent 0.8px),
-    radial-gradient(circle at 3px 2px, rgba(242, 235, 221, 0.4) 0.7px, transparent 0.9px),
-    repeating-radial-gradient(ellipse 140% 70% at 28% 18%,
-      transparent 0 20px,
-      rgba(242, 235, 221, 0.045) 20px 22px,
-      transparent 22px 44px);
-  background-size: 11px 9px, 17px 13px, 100% 100%;
-  opacity: 0.45;
-  mix-blend-mode: overlay;
 }
 
 .panel-slot {
