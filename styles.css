@@ -173,30 +173,66 @@ body .site-bg {
 }
 
 /* Framed areas (skeleton for future content)
-   Double frame: thicker vinyl-black outer + colored inner frame */
+   Thick vinyl-black frame + vintage frosted glass over the moving gradient */
 .panel {
-  --panel-accent: var(--teal);
   min-width: 0;
   min-height: 0;
   position: relative;
   overflow: hidden;
   display: flex;
   padding: 30px;
-  background: var(--paper);
-  border: 8px solid var(--ink); /* outer frame: vinyl black */
+  background: rgba(242, 235, 221, 0.14);
+  border: 16px solid var(--ink);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12) contrast(1.02) sepia(0.06);
+  backdrop-filter: blur(18px) saturate(1.12) contrast(1.02) sepia(0.06);
   box-shadow:
-    inset 0 0 0 4px var(--panel-accent), /* inner frame in panel color */
-    inset 0 0 0 12px rgba(242, 235, 221, 0.55);
+    inset 0 0 54px rgba(33, 27, 38, 0.16),
+    inset 0 1px 0 rgba(242, 235, 221, 0.38),
+    0 14px 32px rgba(33, 27, 38, 0.14);
 }
 
-.panel--records {
-  /* reserved for vinyl/record selection */
-  --panel-accent: var(--aqua);
+/* Wavy uneven thickness of old hand-blown glass */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(108deg,
+      rgba(242, 235, 221, 0.2) 0%,
+      transparent 16%,
+      rgba(255, 255, 255, 0.13) 28%,
+      transparent 40%,
+      rgba(33, 27, 38, 0.06) 56%,
+      rgba(242, 235, 221, 0.16) 70%,
+      transparent 86%),
+    repeating-linear-gradient(94deg,
+      transparent 0 24px,
+      rgba(242, 235, 221, 0.055) 24px 29px,
+      transparent 29px 56px),
+    radial-gradient(ellipse 72% 110% at 16% 22%, rgba(255, 255, 255, 0.14), transparent 62%),
+    radial-gradient(ellipse 60% 100% at 86% 82%, rgba(33, 27, 38, 0.09), transparent 66%);
+  mix-blend-mode: soft-light;
 }
 
-.panel--timer {
-  /* reserved for gramophone/timer */
-  --panel-accent: var(--teal);
+/* Seeded glass specks and faint aged patina */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(33, 27, 38, 0.2) 0.6px, transparent 0.8px),
+    radial-gradient(circle at 3px 2px, rgba(242, 235, 221, 0.4) 0.7px, transparent 0.9px),
+    repeating-radial-gradient(ellipse 140% 70% at 28% 18%,
+      transparent 0 20px,
+      rgba(242, 235, 221, 0.045) 20px 22px,
+      transparent 22px 44px);
+  background-size: 11px 9px, 17px 13px, 100% 100%;
+  opacity: 0.45;
+  mix-blend-mode: overlay;
 }
 
 .panel-slot {
@@ -232,7 +268,7 @@ body .site-bg {
   .brand-tagline { margin-bottom: 6px; font-size: 12px; }
   .room-tab { width: 38px; height: 9px; }
   .room-nav__list { gap: 10px; }
-  .panel { padding: 16px; }
+  .panel { padding: 16px; border-width: 12px; }
   .room-layout { gap: 16px; }
 }
 
@@ -240,7 +276,7 @@ body .site-bg {
   .site { padding: 18px 24px; gap: 14px; }
   .site-header { min-height: 72px; padding-bottom: 4px; }
   .brand-logo { width: 78px; }
-  .panel { padding: 18px; }
+  .panel { padding: 18px; border-width: 12px; }
   .room-layout { gap: 20px; }
 }
 
