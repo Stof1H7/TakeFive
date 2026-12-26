@@ -1,5 +1,5 @@
 /* ===========================================
-   TAKE FIVE — minimal layout (draft)
+   TAKE FIVE — visual skeleton
    Palette:
    --paper:  #F2EBDD
    --ink:    #211B26
@@ -16,23 +16,25 @@
   --indigo: #392682;
   --teal: #28ADA8;
   --aqua: #83DDE0;
-  --divider: rgba(33, 27, 38, 0.85);
+
+  --line: rgba(33, 27, 38, 0.85);
+  --line-soft: rgba(33, 27, 38, 0.18);
+  --font: "Arial Black", "Avenir Next Condensed", "Arial Narrow", Impact, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-
-html, body {
-  height: 100%;
-}
+html, body { height: 100%; }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
+  font-family: var(--font);
   overflow: hidden; /* no scrolling */
   -webkit-font-smoothing: antialiased;
 }
 
+img { display: block; max-width: 100%; height: auto; }
 button {
   font: inherit;
   color: inherit;
@@ -43,41 +45,156 @@ button {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+ul { list-style: none; margin: 0; padding: 0; }
 
-/* ---- Base layout: 1/3 + 2/3 ---- */
-.layout {
-  height: 100vh;
-  height: 100dvh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* left 1/3, right 2/3 */
+/* Subtle poster grain (visual only) */
+.poster-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(33, 27, 38, 0.5) 0.7px, transparent 0.7px),
+    radial-gradient(circle at 2px 2px, rgba(33, 27, 38, 0.22) 0.6px, transparent 0.6px);
+  background-size: 5px 5px, 9px 9px;
+}
+.poster-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 40%, transparent 40%, rgba(33, 27, 38, 0.07) 100%),
+    linear-gradient(180deg, rgba(122, 58, 154, 0.04) 0%, transparent 25%, transparent 75%, rgba(40, 173, 168, 0.05) 100%);
 }
 
+/* ---- App shell ---- */
+.site {
+  position: relative;
+  z-index: 1;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 28px 32px;
+  gap: 20px;
+}
+
+/* ---- Header (skeleton) ---- */
+.site-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 96px;
+  padding: 0 4px 8px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+.brand-logo {
+  width: clamp(72px, 7vw, 128px);
+  height: auto;
+  flex: 0 0 auto;
+  filter: drop-shadow(3px 4px 0 rgba(33, 27, 38, 0.08));
+}
+
+/* Room nav placeholders (no text) */
+.room-nav {
+  margin-left: auto;
+  padding-bottom: 8px;
+}
+.room-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.room-tab {
+  width: 54px;
+  height: 10px;
+  background: rgba(33, 27, 38, 0.18);
+  border: 0;
+  padding: 0;
+  display: block;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.room-tab:hover {
+  background: rgba(33, 27, 38, 0.4);
+  transform: translateY(-1px);
+}
+.room-tab.is-active {
+  background: var(--teal);
+}
+.room-tab:focus-visible,
+.record:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+
+/* ---- Main stage ---- */
+.stage {
+  min-height: 0;
+}
+.room-layout {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* 1/3 + 2/3 */
+}
+
+/* Panels are structural areas (no visible frames) */
 .panel {
   min-width: 0;
   min-height: 0;
+  padding: 24px;
 }
 
-/* The only visible "frame": divider between the thirds */
+/* Divider between thirds (the only frame kept) */
 .panel--shelf {
-  border-right: 3px solid var(--divider);
+  border-right: 3px solid var(--line);
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 40px 28px;
-  overflow: hidden;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .panel--stage {
-  /* intentionally empty for now (timer/visual area) */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Empty slots reserved for future content */
+.panel-slot,
+.stage-slot {
   min-height: 0;
-  overflow: hidden;
+}
+.panel-slot--shelf-top {
+  min-height: 56px;
+}
+.panel-slot--shelf-bottom {
+  min-height: 32px;
+  margin-top: auto;
+}
+.stage-slot--top {
+  min-height: 56px;
+}
+.stage-slot--main {
+  flex: 1;
+  min-height: 120px;
+}
+.stage-slot--bottom {
+  min-height: 72px;
 }
 
 /* ---- Shelf / records ---- */
 .shelf {
-  width: min(360px, 100%);
+  width: min(340px, 100%);
+  align-self: center;
 }
-
 .shelf-stack {
   display: flex;
   flex-direction: column;
@@ -85,45 +202,44 @@ button {
   align-items: flex-start;
   padding: 0 8px;
 }
-
 .record {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  background: transparent;
-  border: 0;
-  padding: 0;
   line-height: 0;
 }
-
-.record:focus-visible {
-  outline: 3px solid var(--teal);
-  outline-offset: 6px;
-}
-
 .record-disc {
-  width: 92px;
-  height: 92px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   background: var(--ink);
   position: relative;
   flex: 0 0 auto;
   transition: transform 0.25s ease;
+  box-shadow: 4px 4px 0 rgba(33, 27, 38, 0.10);
 }
-
 .record:hover .record-disc {
   transform: translateX(8px) rotate(-8deg);
 }
-
 .record.is-selected .record-disc {
   transform: translateX(14px) rotate(-12deg);
+  box-shadow: 6px 6px 0 rgba(122, 58, 154, 0.22);
 }
+
+.record-groove {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 235, 221, 0.2);
+}
+.record-groove--b { inset: 18px; }
+.record-groove--c { inset: 30px; }
 
 .record-label {
   position: absolute;
   inset: 24px;
   border-radius: 50%;
   background: var(--teal);
+  border: 2px solid rgba(242, 235, 221, 0.45);
 }
 .record:nth-child(1) .record-label { background: var(--aqua); }
 .record:nth-child(2) .record-label { background: var(--teal); }
@@ -140,16 +256,24 @@ button {
   margin: -4px 0 0 -4px;
   border-radius: 50%;
   background: var(--paper);
+  z-index: 2;
 }
 
-/* Shelf board */
 .shelf-board {
-  margin-top: 22px;
+  margin-top: 20px;
 }
 .shelf-board__top {
   display: block;
   height: 14px;
   background: var(--ink);
+  position: relative;
+}
+.shelf-board__top::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 4px;
+  background: var(--purple);
 }
 .shelf-board__front {
   display: block;
@@ -158,53 +282,68 @@ button {
   margin: 0 10px;
 }
 
-/* ---- Mobile / narrow screens ---- */
-@media (max-width: 900px) {
-  .layout {
+/* ---- Responsive ---- */
+@media (max-width: 980px) {
+  .room-layout {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr);
   }
-
+  .panel--stage {
+    order: 1;
+    padding-bottom: 10px;
+  }
   .panel--shelf {
     order: 2;
     border-right: 0;
-    border-top: 3px solid var(--divider); /* keep only the third divider */
-    align-items: center;
-    padding: 20px 20px 28px;
+    border-top: 3px solid var(--line); /* keep divider between thirds */
+    padding-top: 18px;
+    justify-content: flex-start;
   }
-
-  .panel--stage {
-    order: 1;
-  }
-
-  .shelf {
-    width: min(520px, 100%);
-  }
-
+  .panel-slot--shelf-top,
+  .panel-slot--shelf-bottom { min-height: 0; }
+  .shelf { width: min(560px, 100%); align-self: center; }
   .shelf-stack {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
     gap: 16px 18px;
-    padding: 0;
   }
-
-  .shelf-board {
-    margin-top: 18px;
-  }
+  .stage-slot--top { min-height: 24px; }
+  .stage-slot--bottom { min-height: 24px; }
 }
 
-@media (max-width: 520px) {
-  .record-disc {
-    width: 76px;
-    height: 76px;
+@media (max-width: 640px) {
+  .site {
+    padding: 18px 16px;
+    gap: 14px;
   }
+  .site-header {
+    min-height: 72px;
+    padding-bottom: 14px;
+  }
+  .brand-logo { width: 68px; }
+  .room-tab { width: 38px; height: 9px; }
+  .room-nav__list { gap: 10px; }
+  .panel { padding: 16px 10px; }
+  .record-disc { width: 76px; height: 76px; }
   .record-label { inset: 20px; }
   .record-groove--b { inset: 15px; }
   .record-groove--c { inset: 25px; }
-  .panel--shelf { padding: 16px 14px 22px; }
+}
+
+@media (max-height: 760px) and (min-width: 981px) {
+  .site { padding: 18px 24px; gap: 14px; }
+  .site-header { min-height: 72px; padding-bottom: 12px; }
+  .brand-logo { width: 78px; }
+  .panel { padding: 16px 20px; }
+  .shelf-stack { gap: 12px; }
+  .record-disc { width: 76px; height: 76px; }
+  .record-label { inset: 20px; }
+  .record-groove--b { inset: 15px; }
+  .record-groove--c { inset: 25px; }
+  .shelf-board { margin-top: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .record-disc { transition: none; }
+  .record-disc, .room-tab { transition: none; }
 }
