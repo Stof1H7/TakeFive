@@ -133,16 +133,27 @@
     function moveLogoToHeader() {
       return new Promise((resolve) => {
         const source = loader.querySelector('svg.loader-svg');
+        const content = source.querySelector('#all');
         const targetRect = siteLogo.getBoundingClientRect();
         const sourceRect = source.getBoundingClientRect();
-        if (!sourceRect.width || !targetRect.width) {
+        const contentRect = content ? content.getBoundingClientRect() : sourceRect;
+        if (!contentRect.width || !contentRect.height || !targetRect.width || !targetRect.height) {
+          siteLogo.style.opacity = '1';
+          loader.classList.add('loader-hidden');
           resolve();
           return;
         }
 
-        const dx = (targetRect.left + targetRect.width / 2) - (sourceRect.left + sourceRect.width / 2);
-        const dy = (targetRect.top + targetRect.height / 2) - (sourceRect.top + sourceRect.height / 2);
-        const scale = Math.min(targetRect.width / sourceRect.width, targetRect.height / sourceRect.height);
+        // Map the actual logo artwork bounds (not the full-screen SVG box) onto the header logo.
+        const sCx = sourceRect.left + sourceRect.width / 2;
+        const sCy = sourceRect.top + sourceRect.height / 2;
+        const cCx = contentRect.left + contentRect.width / 2;
+        const cCy = contentRect.top + contentRect.height / 2;
+        const tCx = targetRect.left + targetRect.width / 2;
+        const tCy = targetRect.top + targetRect.height / 2;
+        const scale = Math.min(targetRect.width / contentRect.width, targetRect.height / contentRect.height);
+        const dx = tCx - sCx - (cCx - sCx) * scale;
+        const dy = tCy - sCy - (cCy - sCy) * scale;
 
         // Fade page background out so the logo appears to settle onto the real page
         loader.classList.add('loader-bg-fade');
@@ -156,12 +167,13 @@
           fill: 'forwards'
         });
 
-        anim.onfinish = () => {
+        const finish = () => {
           siteLogo.style.opacity = '1';
           loader.classList.add('loader-hidden');
           resolve();
         };
-        anim.oncancel = () => { siteLogo.style.opacity = '1'; loader.classList.add('loader-hidden'); resolve(); };
+        anim.onfinish = finish;
+        anim.oncancel = finish;
       });
     }
 
