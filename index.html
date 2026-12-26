@@ -65,14 +65,12 @@
     <main class="stage" aria-label="Timer room">
       <div class="room-layout">
         <!-- LEFT: records area -->
-        <section class="panel panel--records" aria-label="Records area">
-          <div class="panel-glow" aria-hidden="true"></div>
+        <section class="panel panel--records" aria-label="Records area" data-grainient='["#F2EBDD","#EAF7F6","#83DDE0","#D7F0EE","#F2EBDD"]' data-angle="35" data-speed="0.28" data-flow="0.7" data-softness="0.9" data-grain="0.08">
           <div class="panel-slot panel-slot--records" aria-hidden="true"></div>
         </section>
 
         <!-- RIGHT: timer area -->
-        <section class="panel panel--timer" aria-label="Timer area">
-          <div class="panel-glow" aria-hidden="true"></div>
+        <section class="panel panel--timer" aria-label="Timer area" data-grainient='["#F2EBDD","#DCEFED","#28ADA8","#BFE3DF","#EFE7D8"]' data-angle="55" data-speed="0.24" data-flow="0.65" data-softness="0.88" data-grain="0.08">
           <div class="panel-slot panel-slot--timer" aria-hidden="true"></div>
         </section>
       </div>
@@ -161,11 +159,11 @@
         loader.classList.add('loader-bg-fade');
 
         const anim = source.animate([
-          { transform: 'translate3d(0px, 0px, 0) scale(1)' },
-          { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` }
+          { transform: 'translate3d(0px, 0px, 0) scale(1)', opacity: 1 },
+          { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`, opacity: 1 }
         ], {
-          duration: 1050,
-          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          duration: 980,
+          easing: 'cubic-bezier(0.2, 0.9, 0.2, 1)',
           fill: 'forwards'
         });
 
@@ -218,5 +216,6 @@
     }
   })();
   </script>
+  <script src="grainient.js" defer></script>
 </body>
 </html>
