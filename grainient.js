@@ -397,11 +397,20 @@ void main() {
       let colors;
       try { colors = JSON.parse(el.getAttribute('data-grainient')); } catch (_) { colors = undefined; }
       const opts = { colors };
-      if (el.dataset.angle) opts.angle = Number(el.dataset.angle);
-      if (el.dataset.speed) opts.speed = Number(el.dataset.speed);
-      if (el.dataset.flow) opts.flow = Number(el.dataset.flow);
-      if (el.dataset.softness) opts.softness = Number(el.dataset.softness);
-      if (el.dataset.grain) opts.grainAmount = Number(el.dataset.grain);
+      const num = (v) => (v === undefined || v === '' ? undefined : Number(v));
+      if (el.dataset.angle) opts.angle = num(el.dataset.angle);
+      if (el.dataset.speed) opts.speed = num(el.dataset.speed);
+      if (el.dataset.flow) opts.flow = num(el.dataset.flow);
+      if (el.dataset.softness) opts.softness = num(el.dataset.softness);
+      if (el.dataset.grain) opts.grainAmount = num(el.dataset.grain);
+      if (el.dataset.grainAmount) opts.grainAmount = num(el.dataset.grainAmount);
+      if (el.dataset.grainSize) opts.grainSize = num(el.dataset.grainSize);
+      if (el.dataset.silk) opts.silk = num(el.dataset.silk);
+      if (el.dataset.saturation) opts.saturation = num(el.dataset.saturation);
+      if (el.dataset.contrast) opts.contrast = num(el.dataset.contrast);
+      if (el.dataset.scale) opts.scale = num(el.dataset.scale);
+      if (el.dataset.bands) opts.bands = num(el.dataset.bands);
+      if (el.dataset.variation) opts.variation = num(el.dataset.variation);
       mount(canvas, opts);
     });
   }
