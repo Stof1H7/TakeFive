@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import Grainient from '@components/Grainient';
 import Loader from '@components/Loader';
 import logoUrl from '../media/TakeFive_logo.svg';
 
@@ -11,19 +10,6 @@ export default function App() {
 
   return (
     <>
-      <Grainient
-        className="site-bg"
-        aria-hidden="true"
-        colors={['#392682', '#7a399a', '#26ada8', '#83dde0', '#f2ebdd']}
-        angle={20}
-        flow={0.9}
-        silk={0.35}
-        grainAmount={0.03}
-        grainSize={1.1}
-        saturation={1.11}
-      />
-      <div className="poster-grain" aria-hidden="true" />
-
       <Loader logoRef={logoRef} />
 
       <div className="site">
