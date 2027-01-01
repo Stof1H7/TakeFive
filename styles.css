@@ -243,7 +243,7 @@ body:not(.site-revealed) #site-logo {
   opacity: 0;
 }
 #site-logo {
-  transition: opacity 0.01s linear; /* snap in after landing; prevents flicker/pop */
+  transition: opacity 0.24s linear; /* crossfades with the landing loader logo */
 }
 
 @media (prefers-reduced-motion: reduce) {

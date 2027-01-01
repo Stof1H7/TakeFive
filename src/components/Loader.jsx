@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 const LENGTH = 3.8;
+// Final logo SVG viewBox and the artwork bounds it contains (matches #all at frame(LENGTH)).
+const LOGO_VIEWBOX = { x: -38, y: -20, w: 836, h: 1380 };
+const ARTWORK_BOX = { x: -18, y: 0, w: 796, h: 1340 };
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const part = (t, a, b) => clamp((t - a) / (b - a));
@@ -38,7 +41,7 @@ export default function Loader({ logoRef }) {
     let cancelled = false;
     let raf = 0;
     let timer = 0;
-    let anim = null;
+    const animations = [];
 
     function frame(t) {
       rings.forEach((ring, i) => {
@@ -81,21 +84,27 @@ export default function Loader({ logoRef }) {
           return;
         }
 
-        // Map the actual logo artwork bounds (not the full-screen SVG box) onto the header logo.
+        // Aim at the artwork inside the header <img>, not the padded image box,
+        // so the animated logo lands in exactly the same place and size as the real one.
+        const artLeft = targetRect.left + ((ARTWORK_BOX.x - LOGO_VIEWBOX.x) / LOGO_VIEWBOX.w) * targetRect.width;
+        const artTop = targetRect.top + ((ARTWORK_BOX.y - LOGO_VIEWBOX.y) / LOGO_VIEWBOX.h) * targetRect.height;
+        const artWidth = (ARTWORK_BOX.w / LOGO_VIEWBOX.w) * targetRect.width;
+        const artHeight = (ARTWORK_BOX.h / LOGO_VIEWBOX.h) * targetRect.height;
+
         const sCx = sourceRect.left + sourceRect.width / 2;
         const sCy = sourceRect.top + sourceRect.height / 2;
         const cCx = contentRect.left + contentRect.width / 2;
         const cCy = contentRect.top + contentRect.height / 2;
-        const tCx = targetRect.left + targetRect.width / 2;
-        const tCy = targetRect.top + targetRect.height / 2;
-        const scale = Math.min(targetRect.width / contentRect.width, targetRect.height / contentRect.height);
+        const tCx = artLeft + artWidth / 2;
+        const tCy = artTop + artHeight / 2;
+        const scale = artWidth / contentRect.width;
         const dx = tCx - sCx - (cCx - sCx) * scale;
         const dy = tCy - sCy - (cCy - sCy) * scale;
 
         // Fade only the loader backdrop away while the logo travels.
         loader.classList.add('loader-bg-fade');
 
-        anim = source.animate(
+        const move = source.animate(
           [
             { transform: 'translate3d(0px, 0px, 0) scale(1)', opacity: 1 },
             { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`, opacity: 1 },
@@ -106,20 +115,28 @@ export default function Loader({ logoRef }) {
             fill: 'forwards',
           }
         );
+        animations.push(move);
 
         const finish = () => {
           if (cancelled) return;
-          // Swap in the real logo, then remove the moving SVG on the next frame to avoid blink.
+          // Crossfade the landed SVG into the real header logo at the same position.
           siteLogo.style.opacity = '1';
-          raf = requestAnimationFrame(() => {
+          const fade = source.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 240,
+            easing: 'linear',
+            fill: 'forwards',
+          });
+          animations.push(fade);
+          fade.onfinish = () => {
+            if (cancelled) return;
             loader.style.transition = 'none';
             loader.classList.add('loader-hidden');
             resolve();
-          });
+          };
         };
 
-        anim.onfinish = finish;
-        anim.oncancel = finish;
+        move.onfinish = finish;
+        move.oncancel = finish;
       });
     }
 
@@ -168,7 +185,7 @@ export default function Loader({ logoRef }) {
       cancelled = true;
       cancelAnimationFrame(raf);
       clearTimeout(timer);
-      anim?.cancel();
+      animations.forEach((animation) => animation.cancel());
       window.removeEventListener('load', play);
       document.body.classList.remove('site-revealed');
     };
