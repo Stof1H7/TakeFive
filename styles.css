@@ -120,8 +120,8 @@ body .site-bg {
   filter: drop-shadow(3px 4px 0 rgba(33, 27, 38, 0.08));
 }
 .brand-tagline {
-  margin: 0 0 10px;
-  font-size: clamp(14px, 1.4vw, 24px);
+  margin: 0 0 8px;
+  font-size: clamp(20px, 2.3vw, 38px);
   line-height: 1;
   letter-spacing: 0.04em;
   color: var(--ink);
@@ -173,7 +173,7 @@ body .site-bg {
 }
 
 /* Framed areas (skeleton for future content)
-   Thick vinyl-black frame + strong frosted glass over the moving gradient */
+   Thick vinyl-black frame + original cream paper background */
 .panel {
   min-width: 0;
   min-height: 0;
@@ -181,13 +181,9 @@ body .site-bg {
   overflow: hidden;
   display: flex;
   padding: 30px;
-  background: rgba(242, 235, 221, 0.12);
+  background: var(--paper);
   border: 16px solid var(--ink);
-  -webkit-backdrop-filter: blur(60px) saturate(1.15);
-  backdrop-filter: blur(60px) saturate(1.15);
-  box-shadow:
-    inset 0 1px 0 rgba(242, 235, 221, 0.3),
-    0 14px 32px rgba(33, 27, 38, 0.14);
+  box-shadow: 0 14px 32px rgba(33, 27, 38, 0.14);
 }
 
 .panel-slot {
@@ -220,7 +216,7 @@ body .site-bg {
   }
   .brand-mark { gap: 12px; }
   .brand-logo { width: 68px; }
-  .brand-tagline { margin-bottom: 6px; font-size: 12px; }
+  .brand-tagline { margin-bottom: 6px; font-size: 18px; }
   .room-tab { width: 38px; height: 9px; }
   .room-nav__list { gap: 10px; }
   .panel { padding: 16px; border-width: 12px; }
